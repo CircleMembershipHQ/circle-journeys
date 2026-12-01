@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103a30"><meta name="description" content="CIRCLE Journeys V5 local demo: connects saved V3 journey references with the approved partner directory from V4. No real bookings, assignments or security services.">
+<title>CIRCLE Journeys | V5 Connected Workflow Demo</title>
+<style>
+:root{--forest:#103a30;--dark:#092921;--green:#148469;--ink:#1a3630;--muted:#668077;--line:#dce9e1;--paper:#f4f8f5;--white:#fff;--mint:#e4f5e9;--warm:#fff2df;--danger:#fff0eb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);line-height:1.48}a{color:inherit}button,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.43;cursor:not-allowed}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #7acb98;outline-offset:3px}
+header{background:var(--forest);color:white;padding:17px 18px}.head{max-width:1080px;display:flex;justify-content:space-between;gap:14px;align-items:center;margin:auto}.brand{font-size:19px;font-weight:900;letter-spacing:.16em}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#bce8d0;margin-top:6px}.head a{font-size:11px;border:1px solid #658d80;border-radius:9px;padding:9px 10px;color:#e7ffee;text-decoration:none}.banner{background:#ddf2e6;color:#23684f;font-size:11px;font-weight:850;text-align:center;padding:10px}
+main{max-width:1080px;margin:0 auto;padding:28px 17px 64px}.eyebrow{font-size:11px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;font-weight:900}h1{font-size:clamp(31px,5.2vw,48px);letter-spacing:-.052em;line-height:1.11;margin:8px 0 10px}.intro{font-size:14px;color:var(--muted);max-width:800px}.quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 23px}.quicklinks a{font-size:12px;border:1px solid #c7dccd;border-radius:9px;padding:9px 12px;text-decoration:none;background:white;color:#255e4d;font-weight:750}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;margin-top:16px;box-shadow:0 9px 32px rgba(12,58,39,.035)}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 5px}h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.small{font-size:11px;color:var(--muted)}.kicker{color:var(--green);font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}.field{flex:1;min-width:190px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}select{height:48px;width:100%;border:1px solid #bad7c5;border-radius:10px;background:#fcfefc;color:var(--ink);padding:0 10px}.btn{background:#e8f4ec;color:#215e49;border:0;border-radius:10px;padding:11px 13px;min-height:44px;font-size:12px;font-weight:850}.btn.primary{background:#148569;color:white}.btn.alert{background:#fff0df;color:#8b571c}.btn.danger{background:#fff0ed;color:#9e4e43}.btn.dark{background:var(--forest);color:#fff}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{padding:12px 14px;background:#f1f8f3;border-radius:11px;color:#537665;font-size:12px;margin-top:12px}.warning{background:var(--warm);color:#785922}.summary{background:#e9f7ee;padding:16px;border-radius:13px;margin-top:13px;display:grid;grid-template-columns:1fr auto;gap:10px}.summary strong{font-size:22px;display:block;overflow-wrap:anywhere}.summary b{font-size:14px;white-space:nowrap;align-self:end}.summary .small{grid-column:1/-1}
+.tabs{display:flex;gap:9px;overflow-x:auto;margin-top:17px}.tab{white-space:nowrap;border:1px solid #d9e8de;background:#ecf3ee;color:#476b5c;border-radius:9px;padding:11px 13px;font-size:12px;font-weight:800}.tab.active{color:white;border-color:var(--forest);background:var(--forest)}.view{margin-top:14px}.view[hidden]{display:none}.services{display:grid;grid-template-columns:1fr;gap:12px}.card{border:1px solid var(--line);border-radius:13px;padding:16px}.cardhead{display:flex;gap:10px;justify-content:space-between;align-items:start}.card h3{margin:0 0 3px}.category{color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;border-radius:100px;background:#e7f3ea;color:#226c50;padding:6px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill.pending{background:#fff2da;color:#855819}.pill.success{background:#ddf5e6;color:#146d49}.pill.red{background:#ffe8e3;color:#9e4d42}.pill.grey{background:#edf0ee;color:#5b6e62}.line{border-top:1px solid #ebf1ed;padding:10px 0;font-size:12px;color:#5e786b}.line:first-of-type{border-top:0}.partnerName{font-size:12px;color:#397057;font-weight:750;margin-top:10px}.divider{border:0;border-top:1px solid #e4ece7;margin:18px 0}.statuslist{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px}.stat b{font-size:25px;display:block}.stat span{font-size:11px;color:var(--muted)}.log{border-left:2px solid #94bdaa;margin:10px 0;padding-left:12px;font-size:12px;color:#607b6c}.footer{text-align:center;color:#849890;font-size:11px;margin-top:30px}
+@media(max-width:710px){.panel{padding:17px}.statuslist{grid-template-columns:repeat(2,1fr)}.summary{grid-template-columns:1fr}.summary b{justify-self:start}.cardhead{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">CIRCLE<small>JOURNEYS · CONNECTED WORKFLOW V5</small></div><a href="./journeys-v3.html">← Journey Builder</a></div></header>
+<div class="banner">PUBLIC DEMONSTRATION ONLY · NO REAL PARTNERS, BOOKING PAYMENTS, APPROVALS OR PROTECTION</div>
+<main>
+<div class="eyebrow">CIRCLE Journeys · Phase 5</div>
+<h1>From customer request<br>to partner response.</h1>
+<p class="intro">V5 reads the sample journey references saved in V3 and the partner approval statuses from V4 in the <b>same Safari browser</b>. It creates one coordinated demo queue without changing either previous page.</p>
+<div class="quicklinks"><a href="./journeys-v3.html">Open V3 Journey Builder</a><a href="./partners-v4.html">Open V4 Partner HQ</a></div>
+<section class="panel"><div class="kicker">Step 1 · Import your saved demo journey</div><h2>Connected journey inbox</h2><p class="muted">V3 only saved a reference, selected services and illustrative budget. Personal details, exact travel dates and security requests are not imported.</p>
+<div class="toolbar"><div class="field"><label for="reference">Saved V3 journey reference</label><select id="reference" aria-label="Saved V3 journey"></select></div><button class="btn" id="refresh" type="button">Refresh saved journeys</button></div>
+<div class="hint" id="sourceNotice" role="status">Checking local demo history…</div>
+<div class="summary"><div><span class="small">CURRENT DEMO REFERENCE</span><strong id="referenceDisplay">—</strong></div><b id="subtotal">—</b><div class="small" id="serviceCount">No journey loaded yet.</div></div>
+<div class="btnrow"><button class="btn" id="sample" type="button">Use example journey</button><button class="btn danger" id="resetJourney" type="button">Reset this V5 demo</button></div>
+</section>
+<div class="statuslist" style="margin-top:16px"><div class="stat"><span>Services selected</span><b id="statServices">0</b></div><div class="stat"><span>Simulated accepted</span><b id="statAccepted">0</b></div><div class="stat"><span>Awaiting partner</span><b id="statPending">0</b></div><div class="stat"><span>Restricted / review</span><b id="statReview">0</b></div></div>
+<div class="tabs" role="tablist" aria-label="Workflow view"><button class="tab active" id="tab-founder" data-tab="founder" role="tab" aria-selected="true">Founder coordination</button><button class="tab" id="tab-partner" data-tab="partner" role="tab" aria-selected="false">Partner workspace</button><button class="tab" id="tab-customer" data-tab="customer" role="tab" aria-selected="false">Customer status</button></div>
+<section class="view panel" id="view-founder" role="tabpanel" aria-labelledby="tab-founder"><h2>Founder coordination</h2><p class="muted">Only approved V4 demo partners can be allocated to transport, hotel or event requests. Security remains restricted regardless of the partner's displayed status.</p><div id="founderList" class="services"></div></section>
+<section class="view panel" id="view-partner" role="tabpanel" aria-labelledby="tab-partner" hidden><h2>Partner workspace preview</h2><p class="muted">Simulate a partner responding to a service request sent by Founder HQ. This page does not authenticate users.</p><label class="field" style="display:block;max-width:440px"><span class="small">VIEW AS DEMO PARTNER</span><select id="asPartner"></select></label><div id="partnerJobs" class="services" style="margin-top:14px"></div></section>
+<section class="view panel" id="view-customer" role="tabpanel" aria-labelledby="tab-customer" hidden><h2>Customer journey status</h2><p class="muted">Shows each service separately. One accepted service never means the whole package is confirmed.</p><div id="customerList" class="services"></div></section>
+<section class="panel"><h2>Recent simulated activity</h2><div id="activity" class="muted">No activity yet.</div><div class="hint warning"><b>Security rule:</b> V5 cannot approve a security provider, assign a bodyguard, or confirm protection. Legal permission, licensing, scope and suitable partner arrangements need independent verification. Any security quote remains pending and is excluded from the sample budget.</div></section>
+<p class="footer">© 2026 CIRCLE · Local demo bridge · V2, V3, V4 and Membership remain unmodified</p>
+</main>
+<script>
+(()=>{'use strict';
+const V3='circleJourneysV3DemoSelections',V4='circle_journeys_partner_v4_demo_1',V5='circle_journeys_v5_connected_demo';
+const $=id=>document.getElementById(id);
+const defs={Pickup:{name:'✈️ Airport pickup',type:'transport',route:'Automatic assignment'},Hotel:{name:'🏨 Hotel accommodation',type:'hotel',route:'Concierge / partner coordination'},Event:{name:'🎟️ Events & nightlife',type:'events',route:'Concierge / partner coordination'},Security:{name:'🛡️ Security Assistance',type:'security',route:'Legal scope + quote review only'}};
+const order=['Pickup','Hotel','Event','Security'];
+const defaultPartners=[{id:'demo-transport',name:'Demo Airport Transport',type:'transport',status:'approved'},{id:'demo-hotel',name:'Demo Hospitality Partner',type:'hotel',status:'pending'},{id:'demo-events',name:'Demo Lifestyle Venue',type:'events',status:'pending'},{id:'demo-security',name:'Demo Security Applicant',type:'security',status:'restricted'}];
+const money=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+function read(k,fallback){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x===null?fallback:x;}catch{return fallback}}
+function persist(){try{localStorage.setItem(V5,JSON.stringify(progress));return true}catch{return false}}
+function el(tag,text,cls){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x}
+function btn(label,click,cls='',disabled=false){const x=el('button',label,'btn '+cls);x.type='button';x.disabled=disabled;x.addEventListener('click',click);return x}
+function listV3(){let list=read(V3,[]);if(!Array.isArray(list))return [];const seen=new Set();return list.filter(x=>x&&typeof x.ref==='string'&&/^CJ-DEMO-[A-Z0-9]{4,12}$/.test(x.ref)&&x.selected&&typeof x.selected==='object'&&!seen.has(x.ref)&&seen.add(x.ref)).slice(0,25)}
+function getPartners(){const p=read(V4,null);if(p&&Array.isArray(p.partners)){const allowed=['transport','hotel','events','security'];return p.partners.filter(x=>x&&allowed.includes(x.type)&&typeof x.id==='string'&&typeof x.name==='string'&&['approved','pending','restricted','hold'].includes(x.status)).slice(0,100)}return defaultPartners}
+function validProgress(d){return d&&typeof d==='object'&&!Array.isArray(d)&&d.jobs&&typeof d.jobs==='object'&&d.audit&&Array.isArray(d.audit)}
+let progress=read(V5,{jobs:{},audit:[]});if(!validProgress(progress))progress={jobs:{},audit:[]};
+let selected=null,ref=null,activeTab='founder';
+const fallback={ref:'CJ-DEMO-EXAMPLE',selected:{Pickup:true,Hotel:true,Event:true,Security:true},total:null,knownTotal:805000};
+function record(msg){progress.audit.unshift(new Date().toLocaleString('en-GB')+' · '+msg);progress.audit=progress.audit.slice(0,20);persist();}
+function selectedServices(){return selected?order.filter(k=>selected.selected&&selected.selected[k]===true):[]}
+function status(k){if(k==='Security'){const p=progress.jobs[ref]?.[k];return ['review','quote','ineligible'].includes(p?.status)?p.status:'review';}const p=progress.jobs[ref]?.[k];return ['pending','assigned','accepted','declined','concierge'].includes(p?.status)?p.status:'pending'}
+function job(k){if(!progress.jobs[ref])progress.jobs[ref]={};if(!progress.jobs[ref][k])progress.jobs[ref][k]={status:k==='Security'?'review':'pending',partnerId:null};return progress.jobs[ref][k]}
+function update(k,next,partnerId){let j=job(k);if(k==='Security'){if(['review','quote','ineligible'].includes(next)){j.status=next;j.partnerId=null}else return;}else if(['pending','assigned','accepted','declined','concierge'].includes(next)){j.status=next;if(partnerId!==undefined)j.partnerId=partnerId;}
+ record((defs[k]||{}).name+' → '+label(k,status(k)));render();}
+function label(k,s){if(k==='Security')return ({review:'Compliance review required',quote:'Quote review only',ineligible:'Service not eligible'})[s]||'Compliance review required';return ({pending:'Awaiting assignment',assigned:'Sent to partner (demo)',accepted:'Accepted in demo',declined:'Declined / reassign',concierge:'Concierge attention'})[s]||'Awaiting assignment'}
+function tone(k,s){if(k==='Security')return s==='ineligible'?'red':'pending';if(s==='accepted')return 'success';if(s==='declined')return 'red';if(s==='pending')return 'grey';return 'pending'}
+function compatible(k){if(k==='Security')return [];return getPartners().filter(x=>x.type===defs[k].type&&x.status==='approved')}
+function assignedPartner(k){const j=job(k),all=getPartners();return all.find(x=>x.id===j.partnerId)||null}
+function statusCard(k,extra){const s=status(k),box=el('article',undefined,'card'),head=el('div',undefined,'cardhead'),name=el('div');name.append(el('h3',defs[k].name),el('div',defs[k].route,'category'));head.append(name,el('span',label(k,s),'pill '+tone(k,s)));box.append(head);if(extra)box.append(el('p',extra,'partnerName'));return box;}
+function renderFounder(){const root=$('founderList');root.replaceChildren();for(const k of selectedServices()){const s=status(k),p=assignedPartner(k),eligible=compatible(k),c=statusCard(k,k==='Security'?'Security remains restricted until independently verified.':p?'Assigned demo partner: '+p.name:eligible.length?'Eligible demo partners: '+eligible.map(x=>x.name).join(', '):'No approved demo partner for this category');const actions=el('div',undefined,'btnrow');if(k==='Security'){
+ actions.append(btn('Review legal scope',()=>update(k,'review'),'',s==='review'),btn('Review quote (demo)',()=>update(k,'quote'),'',s==='quote'),btn('Mark not eligible',()=>update(k,'ineligible'),'alert',s==='ineligible'));
+}else{
+ actions.append(btn('Send demo request',()=>{const a=compatible(k)[0];if(a)update(k,'assigned',a.id)},'primary',eligible.length===0||s==='assigned'||s==='accepted'));
+ actions.append(btn('Concierge review',()=>update(k,'concierge'),'',s==='concierge'));
+ actions.append(btn('Reset assignment',()=>update(k,'pending',null),'',s==='pending'&&(!p||!p.id)));
+ if(!eligible.length)c.append(el('p','To enable demo assignment, mark an eligible partner approved in the V4 Partner network and reload V5.','muted'));
+ if(p&&p.status!=='approved')c.append(el('p','Warning: partner no longer approved in V4; new acceptance is blocked.','muted'));
+}
+ c.append(actions);root.append(c);
+}}
+function renderPartner(){const root=$('partnerJobs'),select=$('asPartner'),all=getPartners();const current=select.value;select.replaceChildren();for(const x of all){const o=el('option',x.name+' · '+x.status);o.value=x.id;select.append(o)}if(all.some(x=>x.id===current))select.value=current;else if(all.length)select.value=all[0].id;
+const p=all.find(x=>x.id===select.value);root.replaceChildren();if(!p){root.append(el('p','No demo partner directory found.','muted'));return;}
+const matched=selectedServices().filter(k=>k!=='Security'&&defs[k].type===p.type);if(!matched.length){root.append(el('p','This selected journey has no service requests for '+p.name+'.','muted'));return;}
+for(const k of matched){const j=job(k),c=statusCard(k,j.partnerId===p.id?'Request assigned to your demo partner':'Not assigned to this demo partner');if(p.status==='approved'&&j.partnerId===p.id&&j.status==='assigned'){
+ const a=el('div',undefined,'btnrow');a.append(btn('Simulate accepting',()=>update(k,'accepted'),'primary'),btn('Simulate declining',()=>update(k,'declined'),'alert'));c.append(a);
+}else if(j.partnerId===p.id&&j.status==='accepted')c.append(el('div','Already accepted in this demo.','hint'));
+else c.append(el('p','No actionable assigned request for this partner.','muted'));
+root.append(c);}
+}
+function renderCustomer(){const root=$('customerList');root.replaceChildren();for(const k of selectedServices()){let detail=status(k)==='accepted'?'Simulated accepted. This is not a real reservation.':k==='Security'?'Security eligibility and quotation remain unresolved.':status(k)==='assigned'?'A sample provider response is pending.':'No confirmed service yet.';root.append(statusCard(k,detail))}}
+function render(){const list=selectedServices();$('referenceDisplay').textContent=ref||'—';$('serviceCount').textContent=list.length+' service'+(list.length===1?'':'s')+' selected · Local demo only';$('subtotal').textContent=selected.total===null?'Quote pending · '+money(Number(selected.knownTotal)||0)+' known subtotal':money(Number(selected.total)||0)+' illustrative';$('statServices').textContent=list.length;$('statAccepted').textContent=list.filter(k=>k!=='Security'&&status(k)==='accepted').length;$('statPending').textContent=list.filter(k=>k!=='Security'&&status(k)!=='accepted').length;$('statReview').textContent=list.filter(k=>k==='Security').length;
+ renderFounder();renderPartner();renderCustomer();const a=$('activity');a.replaceChildren();if(!progress.audit.length)a.append(el('p','No V5 coordination activity yet.','muted'));else progress.audit.slice(0,8).forEach(v=>a.append(el('div',v,'log')));
+}
+function choose(x){selected=x;ref=x.ref;render();}
+function loadReferences(prefer){const saved=listV3(),options=$('reference');options.replaceChildren();for(const x of saved){const o=el('option',x.ref+' · V3 saved');o.value=x.ref;options.append(o)}const example=el('option',fallback.ref+' · example only');example.value=fallback.ref;options.append(example);
+ const desired=saved.find(x=>x.ref===prefer)||saved[0]||fallback;options.value=desired.ref;choose(desired);
+ $('sourceNotice').textContent=saved.length?saved.length+' saved V3 demo reference'+(saved.length===1?' was':'s were')+' detected in this browser. Partner approvals are read from V4 when available.':'No V3 reference detected in this browser. Using an explicit example. Open V3 on this same website and Safari profile, save a sample journey, then return here and tap Refresh.';
+}
+$('reference').addEventListener('change',function(){const x=listV3().find(v=>v.ref===this.value)||fallback;choose(x)});
+$('asPartner').addEventListener('change',renderPartner);
+$('refresh').addEventListener('click',()=>loadReferences(ref));
+$('sample').addEventListener('click',()=>{$('reference').value=fallback.ref;choose(fallback)});
+$('resetJourney').addEventListener('click',()=>{if(confirm('Reset V5 simulated statuses for this reference? V3 and V4 will not be changed.')){delete progress.jobs[ref];record(ref+' V5 statuses reset');render();}});
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{activeTab=button.getAttribute('data-tab');document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-selected',b===button?'true':'false')});['founder','partner','customer'].forEach(n=>{$('view-'+n).hidden=n!==activeTab})}));
+window.addEventListener('focus',()=>{if(ref)render()});
+loadReferences();
+})();
+</script>
+</body>
+</html>
