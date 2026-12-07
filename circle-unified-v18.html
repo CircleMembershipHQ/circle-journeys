@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b211f">
+<meta name="description" content="CIRCLE V18: personalized membership overview and protected Journeys dashboard; read-only">
+<title>CIRCLE V18 | My Membership Profile</title>
+<style>
+:root{color-scheme:dark;--bg:#091b1a;--panel:#102d2a;--panel2:#173b35;--line:#31554a;--ink:#fcf8ef;--muted:#bdd0c7;--mint:#b0e8cd;--gold:#ebc78b;--red:#ffb9b1;--bg2:#0e2724}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 10% -10%,#2a4d3d,transparent 42%),radial-gradient(ellipse at 100% 25%,#123a2d,transparent 45%),var(--bg);color:var(--ink)}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}b,strong{font-weight:750}.shell{width:min(1050px,100% - 32px);margin:auto}.top{position:sticky;top:0;z-index:11;backdrop-filter:blur(20px);background:#081a19e8;border-bottom:1px solid #315248}.topin{height:67px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.18em;font-size:22px;text-decoration:none}.ring{width:27px;height:27px;border:5px solid var(--gold);border-radius:50%}.topright{display:flex;align-items:center;gap:9px}.tag{background:#214737;border:1px solid #47765a;color:var(--mint);border-radius:99px;padding:5px 9px;font-size:11px;font-weight:700}.logo-small{color:var(--gold);font-size:11px;letter-spacing:.12em;font-weight:750}.body{padding:30px 0 114px}.page{display:none;animation:fade .22s ease}.page.current{display:block}@keyframes fade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.eyebrow{color:var(--mint);letter-spacing:.18em;font-size:11px;font-weight:750;text-transform:uppercase}.hero{padding:16px 0 28px}.hero h1{font-size:clamp(36px,7vw,66px);line-height:1.04;letter-spacing:-.045em;margin:14px 0 14px;font-weight:800}.hero h1 em{color:var(--gold);font-style:normal}.intro{color:var(--muted);font-size:16px;max-width:620px;line-height:1.65}.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:23px 0 13px}.sectionhead h2{margin:0;font-size:20px;letter-spacing:-.02em}.quiet{font-size:12px;color:var(--muted)}.card{background:linear-gradient(155deg,#173c36,#102724);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 26px #0002}.card + .card{margin-top:10px}.banner{background:linear-gradient(130deg,#21483d,#12302e);border:1px solid #476e55;border-radius:22px;padding:23px}.banner p{margin:8px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.service{display:flex;flex-direction:column;gap:13px;min-height:197px}.service .iconbig{display:grid;place-items:center;width:46px;height:46px;border:1px solid #4e7861;background:#274c40;border-radius:14px;font-size:23px}.service h3{margin:0;font-size:19px}.service p{margin:0;color:var(--muted);font-size:13px;flex:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;padding:10px 14px;border:1px solid #51806a;background:#b9e8cd;color:#102e24;font-size:13px;font-weight:800;text-decoration:none}.btn.alt{background:#233f36;color:var(--ink);border-color:#4c6c5b}.btn.gold{background:var(--gold);border-color:var(--gold);color:#302515}.btn.small{padding:8px 12px;min-height:34px}.btnrow{display:flex;flex-wrap:wrap;gap:9px}.divider{border:0;border-top:1px solid var(--line);margin:19px 0}.accountbox{display:flex;justify-content:space-between;align-items:center;gap:12px}.accountname{font-weight:800;font-size:16px;overflow-wrap:anywhere}.roles{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.rolechip{border-radius:99px;background:#244b3c;border:1px solid #508061;padding:4px 9px;font-size:11px;color:var(--mint)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}.metric{background:#1b4038;border:1px solid #426b5a;padding:14px 11px;border-radius:15px;min-height:94px}.num{font-size:30px;line-height:1.1;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.metric .lbl{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.3}.activity{display:grid;gap:9px}.listrow{border:1px solid var(--line);border-radius:14px;background:#18372f;padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.rowtitle{font-weight:750;font-size:14px}.rowmeta{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.state{display:inline-block;flex-shrink:0;text-transform:capitalize;border:1px solid #557562;background:#294a3a;color:var(--mint);border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}.state.warm{border-color:#8c7545;background:#473c25;color:#ffe4ac}.state.dim{border-color:#6c6462;background:#323a35;color:#dddbd3}.state.restrict{border-color:#876e4c;background:#4d352b;color:#ffd4a5}.notice{font-size:12px;color:var(--muted);line-height:1.6;margin:13px 0}.error{color:var(--red)!important}.helper{color:var(--muted);font-size:13px;margin:7px 0 16px}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:190px}.field label{font-size:12px;color:var(--muted)}.field input{background:#102520;border:1px solid #4c6e60;border-radius:11px;color:var(--ink);padding:12px;width:100%;outline-offset:3px}.formrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.hide{display:none!important}.links{display:grid;gap:9px}.linkitem{border:1px solid #4e7260;background:#173c33;border-radius:13px;padding:13px 15px;text-decoration:none;display:flex;gap:10px;justify-content:space-between;align-items:center}.linkitem span:last-child{color:var(--gold);font-size:18px}.paneltitle{font-size:28px;letter-spacing:-.025em;margin:8px 0}.subnav{position:fixed;z-index:12;left:0;bottom:0;right:0;background:#081b19f5;border-top:1px solid #456351;backdrop-filter:blur(18px);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;gap:3px;justify-content:center}.subnav button{border:0;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;min-width:0;flex:1;max-width:160px;color:#b6c9bf;font-size:11px;font-weight:700}.subnav button span{font-size:19px}.subnav button.active{color:var(--mint);background:#23483b}.summary{padding:10px 0;color:var(--muted);font-size:13px}.footnote{margin-top:30px;color:var(--muted);font-size:12px;line-height:1.7}details{margin:15px 0;border-radius:13px;border:1px solid #3e6353;padding:13px;background:#132e27}summary{cursor:pointer;color:var(--mint);font-weight:750}.updated{font-size:11px;color:var(--muted)}.empty{border:1px dashed #4c7160;border-radius:12px;padding:18px;color:var(--muted);font-size:13px}.timeline{display:grid;gap:10px;margin-top:12px}.timeline .line{border-left:3px solid #518066;padding-left:13px;margin-left:5px}.timeline h4{margin:0 0 4px;font-size:14px}.timeline p{margin:0;font-size:12px;color:var(--muted)}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.service{min-height:auto}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:13px 8px}.num{font-size:25px}.body{padding-top:16px}.card{padding:17px}.banner{padding:19px}.accountbox{align-items:flex-start;flex-direction:column}.topright .tag{display:none}.subnav button{font-size:10px;padding:8px 6px}}
+/* V15 — role-aware customer experience (read-only) */
+.customerhub{position:relative;overflow:hidden;margin:22px 0 27px;padding:22px;border-radius:22px;border:1px solid #51775c;background:linear-gradient(135deg,#1e4438,#112c2d 78%)}
+.customerhub:before{content:"";position:absolute;width:185px;height:185px;right:-80px;top:-90px;border:1px solid #87bd8744;border-radius:50%;pointer-events:none}
+.hubtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.hubtitle{font-size:23px;letter-spacing:-.025em;font-weight:800;margin:7px 0}.hubsub{color:var(--muted);font-size:13px;line-height:1.5;max-width:650px}.hubtag{display:inline-block;background:#294b3d;border:1px solid #567b5c;border-radius:999px;padding:5px 9px;color:var(--mint);font-size:11px;font-weight:800;white-space:nowrap}
+.hubbox{background:#0c2524b8;border:1px solid #446153;border-radius:15px;padding:15px;margin-top:14px}.hubrow{display:flex;justify-content:space-between;gap:9px;align-items:center}.hubrow strong{font-size:13px}.hubrow small{color:var(--muted);font-size:11px}.hubnumber{font-size:25px;color:var(--gold);font-weight:850;font-variant-numeric:tabular-nums}.hubtrack{height:8px;border-radius:99px;overflow:hidden;background:#335247;margin-top:11px}.hubfill{background:linear-gradient(90deg,#8fddbb,#e7c68d);height:100%;width:0%;border-radius:99px;transition:width .25s ease}
+.hubservices{display:grid;gap:8px;margin-top:12px}.hubservice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #45635466}.hubservice:last-child{border-bottom:0}.hubname{font-size:13px;font-weight:750}.hubhelper{font-size:11px;color:var(--muted);margin:3px 0 0}.hubbuttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.hubbuttons .btn{flex:1 1 155px}.hubcaution{font-size:11px;color:#c5d6c8;margin-top:13px;line-height:1.6}
+@media(max-width:580px){.customerhub{padding:17px}.hubtitle{font-size:21px}.hubtop{align-items:flex-start}}
+
+
+/* V16: dual-service verified access panel */
+.dual-access{margin:20px 0 26px;padding:20px;border:1px solid #557b69;border-radius:22px;background:linear-gradient(140deg,#153a31,#102927 85%)}
+.dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:13px}
+.dual-tile{background:#0b2522;border:1px solid #3f6757;border-radius:15px;padding:15px;min-width:0}
+.dual-category{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:750;color:var(--mint)}
+.dual-name{font-size:18px;font-weight:850;color:var(--ink);line-height:1.3;margin-top:9px;overflow-wrap:anywhere}
+.dual-copy{font-size:12px;line-height:1.6;color:var(--muted);margin:7px 0 0}
+.dual-caution{margin:14px 0 0;font-size:12px;line-height:1.65;color:#d0ded4}
+.role-explainer{background:#0b2723;border:1px solid #426b55;border-radius:12px;color:var(--mint);padding:12px;margin:0 0 16px;font-size:13px;line-height:1.55}
+@media(max-width:560px){.dual-grid{grid-template-columns:1fr}.dual-access{padding:17px}.dual-name{font-size:17px}}
+
+/* V17 — protected membership preview, no stored balances or entitlement grants */
+.member-preview {margin:15px 0;background:linear-gradient(145deg,#173d36,#0f2825);border:1px solid #537f68;border-radius:20px;padding:20px;}
+.member-preview .preview-head {display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.member-preview .preview-head h2 {font-size:20px;margin:4px 0;letter-spacing:-.02em}
+.member-preview .preview-kicker {text-transform:uppercase;color:var(--mint);letter-spacing:.13em;font-weight:800;font-size:11px}
+.member-preview .preview-lead {font-size:13px;color:var(--muted);line-height:1.55;margin:12px 0}
+.member-preview .preview-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.member-preview .preview-field {padding:14px;border-radius:14px;background:#0c2824;border:1px solid #416a59;min-width:0}
+.member-preview .preview-label {font-size:11px;color:#aec9bc;text-transform:uppercase;letter-spacing:.07em}
+.member-preview .preview-value {font-weight:800;font-size:15px;overflow-wrap:anywhere;margin-top:5px}
+.member-preview .preview-status {color:var(--mint);font-size:12px;line-height:1.6}
+.member-preview .preview-foot {border-top:1px solid #436958;padding-top:13px;margin-top:13px;color:#b7d2c6;font-size:12px;line-height:1.55}
+@media(max-width:480px){.member-preview .preview-grid {grid-template-columns:1fr}}
+
+
+/* V18: role-gated visual membership profile, not a spendable membership card */
+.member-visual {margin-top:16px; border-radius:18px; overflow:hidden; border:1px solid #648b78; background:linear-gradient(125deg,#214b3c,#0e2b28 62%,#223b35); box-shadow:0 12px 25px #0003; padding:20px;}
+.member-visual[hidden] {display:none!important}
+.member-visual-top {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.member-visual-mark {letter-spacing:.22em;font-weight:900;font-size:20px;color:var(--gold)}
+.member-visual-caption {font-size:10px;color:#e8d9b7;text-transform:uppercase;letter-spacing:.12em;border:1px solid #987e57;padding:5px 9px;border-radius:99px}
+.member-visual-venue {font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.24;margin:24px 0 4px;overflow-wrap:anywhere}
+.member-visual-tier {color:#e6c893;font-size:14px;font-weight:700}
+.member-visual-foot {border-top:1px solid #567c67;margin-top:24px;padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#d0e1d4}
+.member-visual-note {font-size:12px;line-height:1.6;color:#c3d2ca;margin:9px 0 0}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="shell topin"><a href="#home" id="brandLink" class="brand"><span class="ring" aria-hidden="true"></span>CIRCLE</a><div class="topright"><span class="logo-small">ONE CIRCLE · MORE POSSIBILITIES</span><span class="tag">V17 DEMO</span></div></div></header>
+<main class="shell body">
+<section id="page-home" class="page current" aria-label="Home">
+<div class="hero"><div class="eyebrow">Your connected lifestyle · V17</div><h1>Belong more.<br><em>Experience more.</em></h1><p class="intro">Your lounge memberships, travel arrangements and CIRCLE account — organized in one mobile-friendly experience.</p></div>
+<div class="banner"><div class="eyebrow">Your CIRCLE overview</div><div id="homeWelcome" class="accountname" style="margin-top:7px">Connecting to your existing account…</div><p id="homeHint">Existing CIRCLE records stay protected in Supabase.</p><div id="homeRoles" class="roles"></div><div class="btnrow" style="margin-top:14px"><button id="homeAccountBtn" class="btn alt" type="button">My account</button><button id="homeRefreshBtn" class="btn" type="button">Refresh overview</button></div></div>
+<div class="sectionhead"><h2>My dashboard</h2><span class="quiet">Read-only demo data</span></div><div id="homeMetrics" class="metrics"><div class="empty" style="grid-column:1/-1">Sign in to see your activity.</div></div><div id="homeStatus" class="notice"></div>
+<!-- V16: readable dual-service access. This does not confer privileges; source apps enforce permissions. -->
+<section id="circleAccessSummary" class="dual-access hide" aria-labelledby="circleAccessTitle">
+  <div class="hubtop"><div><div class="eyebrow">My CIRCLE · Linked services</div><h2 id="circleAccessTitle" class="hubtitle">One account. Clear permissions.</h2></div><span class="hubtag">READ-ONLY</span></div>
+  <div class="dual-grid">
+    <div class="dual-tile"><div class="dual-category">Membership access</div><div id="dualMembershipRole" class="dual-name">Checking access</div><p id="dualMembershipDesc" class="dual-copy">Membership privileges are verified separately.</p></div>
+    <div class="dual-tile"><div class="dual-category">Journeys access</div><div id="dualJourneysRole" class="dual-name">Checking access</div><p id="dualJourneysDesc" class="dual-copy">Your journey role determines which records you can see.</p></div>
+  </div>
+  <p class="dual-caution">A Membership Staff or Manager role does not itself grant a membership card, prepaid funds or discounts. Journeys booking statuses and Membership financial records remain separate.</p>
+</section>
+<!-- V15: customer-only My CIRCLE hub, hidden until authorized customer role is verified -->
+<section id="customerHub" class="customerhub hide" aria-labelledby="customerHubHeading">
+  <div class="hubtop"><span class="eyebrow">My CIRCLE · Customer experience</span><span class="hubtag">LIVE DEMO STATUS</span></div>
+  <h2 id="customerHubHeading" class="hubtitle">Your plans, one place.</h2>
+  <p class="hubsub">Track your own Journeys progress and see which Membership role is linked to this account. A staff role is not the same as a membership card.</p>
+  <div class="hubbox">
+    <div class="hubrow"><div><strong>My latest Journeys request</strong><div class="hubhelper" id="customerBookingRef">No booking selected</div></div><div class="hubnumber" id="customerAcceptedCount">—</div></div>
+    <div class="hubhelper" id="customerHubStatus" role="status">Sign in to view your own requests.</div>
+    <div class="hubtrack" role="progressbar" id="customerHubProgress" aria-label="Eligible demo services accepted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hubfill" id="customerHubFill"></div></div>
+    <div id="customerHubServices" class="hubservices"></div>
+  </div>
+  <div class="hubbox"><div class="hubrow"><strong>My Membership</strong><span id="customerMembershipBadge" class="hubtag">Checking access</span></div><p class="hubhelper" id="customerMembershipText">Membership access is checked through the existing CIRCLE roles.</p></div>
+  <div class="hubbuttons"><a class="btn" href="https://circlemembershiphq.github.io/circle-journeys/journeys-v6.html" rel="noopener noreferrer">Open my Journeys</a><a class="btn gold" href="https://circlemembershiphq.github.io/circle-membership-platform/circle-v22-0.html" rel="noopener noreferrer">Open Membership</a></div>
+  <p class="hubcaution">Demonstration only. An accepted offer is not a confirmed pickup, hotel room, event entry or security service. Your Membership balance is not displayed or combined here.</p>
+</section>
+<div class="sectionhead"><h2>Explore CIRCLE</h2></div>
+<div class="grid"><article class="card service"><div class="iconbig">✦</div><h3>Membership</h3><p>Venue privileges, member cards, guest access, tier discounts and prepaid lounge balances.</p><button class="btn gold" type="button" data-tab="membership">Explore Membership</button></article><article class="card service"><div class="iconbig">✈</div><h3>Journeys</h3><p>Airport pickup, hotel accommodation and events — with your demonstration booking updates.</p><button class="btn" type="button" data-tab="journeys">Explore Journeys</button></article></div>
+</section>
+<section id="page-membership" class="page" aria-label="Membership"><div class="eyebrow">CIRCLE · Membership</div><h1 class="paneltitle">Your world of privileges.</h1><p class="intro">Discover the Membership services your account can access. Staff operations, membership privileges and prepaid balances have separate permissions.</p><div class="card"><div class="eyebrow">My Membership access</div><div id="membershipRole" class="accountname" style="margin:10px 0">Sign in to check membership access</div><p class="helper" id="membershipCaption">Balances, tier discounts and payment history stay within the Membership application.</p><div class="role-explainer" id="membershipRoleExplainer">This gateway displays access information; the protected Membership system decides which benefits and actions are available.</div><a class="btn gold" href="https://circlemembershiphq.github.io/circle-membership-platform/circle-v22-0.html" rel="noopener noreferrer">Open Membership V22 ↗</a></div>
+<!-- V17: only the authenticated user's verified Membership link is queried -->
+<section class="member-preview" aria-labelledby="memberPreviewTitle">
+ <div class="preview-head"><div><div class="preview-kicker">CIRCLE Membership · Protected overview</div><h2 id="memberPreviewTitle">My Membership access</h2></div><button type="button" class="btn alt small" id="memberPreviewRefresh">Refresh access</button></div>
+ <p class="preview-lead">Your access depends on your Membership role. Tap Refresh access to recheck your roles and show a confirmation. Personal membership cards and staff permissions remain separate. This is read-only.</p>
+ <div class="preview-grid">
+  <div class="preview-field"><div class="preview-label">Current role</div><div class="preview-value" id="memberPreviewRole">Sign in required</div></div>
+  <div class="preview-field"><div class="preview-label">Personal member link</div><div class="preview-value" id="memberPreviewLink">Not checked</div></div>
+  <div class="preview-field"><div class="preview-label">Venue</div><div class="preview-value" id="memberPreviewVenue">—</div></div>
+  <div class="preview-field"><div class="preview-label">Tier / card status</div><div class="preview-value" id="memberPreviewTier">—</div></div>
+ </div>
+ <div id="memberPreviewStatus" class="preview-status" role="status">Sign in to check your permitted Membership information.</div>
+<div id="memberVisual" class="member-visual" hidden aria-label="Read-only membership profile preview">
+ <div class="member-visual-top"><span class="member-visual-mark">CIRCLE</span><span class="member-visual-caption">MEMBER PROFILE PREVIEW</span></div>
+ <div id="memberVisualVenue" class="member-visual-venue">Venue name</div>
+ <div id="memberVisualTier" class="member-visual-tier">Membership tier</div>
+ <div class="member-visual-foot"><span id="memberVisualStatus">Record status</span><span>DEMO · NOT VALID FOR CHECKOUT</span></div>
+</div>
+<p id="memberVisualNote" class="member-visual-note" hidden>This preview is not an issued membership card or proof of payment, entitlement, or venue entry. Open Membership V22 for card validity and privileges.</p>
+ <div class="preview-foot">No wallet balance, discount eligibility, private member codes or payment history is displayed here. Membership V22 enforces all membership and spending permissions; demo Journeys acceptances are not reservations.</div>
+</section>
+<div class="sectionhead"><h2>Explore Membership features</h2></div><div class="grid"><article class="card service"><div class="iconbig">▣</div><h3>Membership cards</h3><p>Venue-specific cards and membership tiers with controlled benefits.</p></article><article class="card service"><div class="iconbig">✧</div><h3>Member privileges</h3><p>Discounts, prepaid spending and delegated guest access in eligible venues.</p></article></div><p class="notice">Membership remains on a separate GitHub Pages domain, so it may request a separate sign-in. This gateway does not transfer tokens, merge balances, or grant privileges across domains.</p></section>
+<section id="page-journeys" class="page" aria-label="Journeys"><div class="eyebrow">CIRCLE · Journeys</div><h1 class="paneltitle">Arrivals, stays & experiences.</h1><p class="intro">View your authorized demonstration booking updates and connect to the existing booking, Founder or Partner workspace.</p><div class="card"><div class="sectionhead" style="margin:0 0 12px"><h2 id="journeysTitle">My Journeys</h2><button id="journeysRefreshBtn" class="btn alt small" type="button">Refresh</button></div><div id="journeysBody" class="activity"><div class="empty">Sign in to retrieve your authorized Journeys records.</div></div><p id="journeysStatus" class="notice">No real bookings or dispatches take place.</p></div><div class="sectionhead"><h2>My workspaces</h2></div><div class="links" id="journeysLinks"><a class="linkitem" href="https://circlemembershiphq.github.io/circle-journeys/journeys-v6.html" rel="noopener noreferrer"><span>Open Journeys Customer Workspace</span><span>↗</span></a></div><div class="card" style="margin-top:13px"><div class="eyebrow">Safety & responsibilities</div><p class="notice">Security assistance remains restricted to review. A partner offer marked “accepted” is not a real-world hotel reservation, driver dispatch, event ticket or security booking.</p></div></section>
+<section id="page-account" class="page" aria-label="Account"><div class="eyebrow">CIRCLE · Account</div><h1 class="paneltitle">Your account.</h1><p class="intro">Sign in with your existing CIRCLE credentials. The portal reads your authorized Membership and Journeys roles.</p>
+<div class="card"><div class="accountbox"><div><div class="eyebrow">Account status</div><div id="accountStatus" class="accountname" style="margin:7px 0">Checking saved connection…</div><div id="accountEmail" class="rowmeta"></div></div><button id="signOutBtn" type="button" class="btn alt hide">Sign out</button></div><div id="accountRoles" class="roles"></div><div id="signinArea"><hr class="divider"><form id="loginForm"><div class="formrow"><div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Your CIRCLE email"></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your existing password"></div><button id="signInBtn" type="submit" class="btn" disabled>Sign in</button></div></form></div><p class="notice" id="authMessage" role="status" aria-live="polite"></p></div>
+<details id="settings"><summary>Supabase public connection settings</summary><p class="helper">This page reuses the saved public Journeys connection when available. Enter only your Supabase project URL and its public publishable or anon key. Never enter a service-role or secret key.</p><form id="connectForm"><div class="field"><label for="projectUrl">Supabase project URL</label><input id="projectUrl" type="url" required placeholder="https://your-project.supabase.co" autocomplete="off"></div><div class="field" style="margin-top:10px"><label for="publicKey">Public publishable / anon key</label><input id="publicKey" type="text" required autocomplete="off" placeholder="sb_publishable_… or anon key"></div><button type="submit" class="btn alt" style="margin-top:12px" id="connectBtn">Connect public project</button></form></details>
+<div class="sectionhead"><h2>Authorized workspaces</h2></div><div id="accountLinks" class="links"><div class="empty">Sign in to see the workspaces assigned to your account.</div></div><p class="footnote">CIRCLE V18 is a read-only unified mobile demonstration with a customer experience overview. It does not merge Membership and Journeys financial records, create bookings, authorize new partners, or provide cross-domain single sign-on. All protected actions remain in the respective applications under their Supabase policies.</p></section>
+</main>
+<nav class="subnav" aria-label="Main navigation"><button type="button" data-tab="home" class="active" aria-current="page"><span aria-hidden="true">⌂</span>Home</button><button type="button" data-tab="membership"><span aria-hidden="true">◇</span>Membership</button><button type="button" data-tab="journeys"><span aria-hidden="true">✈</span>Journeys</button><button type="button" data-tab="account"><span aria-hidden="true">◉</span>Account</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), KEY='circle_j6_public_connection_v1';
+const URLS={membership:'https://circlemembershiphq.github.io/circle-membership-platform/circle-v22-0.html',customer:'https://circlemembershiphq.github.io/circle-journeys/journeys-v6.html',founder:'https://circlemembershiphq.github.io/circle-journeys/founder-v8-1.html',partner:'https://circlemembershiphq.github.io/circle-journeys/partner-v9.html'};
+const serviceLabels={pickup:'Airport pickup',hotel:'Hotel accommodation',events:'Events & nightlife',security:'Security assistance'};
+let db=null,user=null,membership='',journeys=null,busy=false,revision=0,currentTab='home';
+const setText=(id,v)=>{$(id).textContent=String(v)};
+function make(tag,className,value){const el=document.createElement(tag);if(className)el.className=className;if(value!==undefined&&value!==null)el.textContent=String(value);return el;}
+function blank(node){node.replaceChildren()}
+function detailRow(title,sub,state){const el=make('div','listrow'),d=make('div');d.append(make('div','rowtitle',title),make('div','rowmeta',sub||''));el.append(d);if(state){const badge=make('span','state '+(['offered','requested','review','quoted'].includes(String(state).toLowerCase())?'warm':['restricted','ineligible'].includes(String(state).toLowerCase())?'restrict':['declined','cancelled'].includes(String(state).toLowerCase())?'dim':''),state);el.append(badge)}return el}
+function roleTag(node,str){node.append(make('span','rolechip',str))}
+function msg(str,error=false){setText('authMessage',str||'');$('authMessage').classList.toggle('error',error)}
+function localTab(tab){if(!['home','membership','journeys','account'].includes(tab))tab='home';currentTab=tab;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('current',el.id==='page-'+tab));document.querySelectorAll('.subnav button').forEach(el=>{const active=el.dataset.tab===tab;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'instant'});}
+for(const el of document.querySelectorAll('[data-tab]'))el.addEventListener('click',()=>localTab(el.dataset.tab));$('brandLink').addEventListener('click',ev=>{ev.preventDefault();localTab('home')});$('homeAccountBtn').addEventListener('click',()=>localTab('account'));
+function setBusy(b){busy=b;$('signInBtn').disabled=b||!db;$('connectBtn').disabled=b;$('signOutBtn').disabled=b;$('homeRefreshBtn').disabled=b;$('journeysRefreshBtn').disabled=b}
+function validate(url,key){let u;try{u=new URL(String(url).trim())}catch{throw Error('Enter the full Supabase project URL.')}if(u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)||(u.pathname!==''&&u.pathname!=='/'))throw Error('Use your normal https://project.supabase.co URL.');const k=String(key).trim();if(k.startsWith('sb_secret_')||/service_role/i.test(k))throw Error('Never use a secret or service-role key.');if(!k.startsWith('sb_publishable_')&&!/^eyJ[A-Za-z0-9_=-]+\.[A-Za-z0-9_=-]+\.[A-Za-z0-9_=-]+$/.test(k))throw Error('Enter a public publishable or legacy anon key.');return {url:u.origin,key:k}}
+async function connect(url,key,save){const v=validate(url,key);if(!window.supabase?.createClient)throw Error('Supabase library could not load. Check connection.');if(db){try{db.auth.stopAutoRefresh()}catch{}}db=window.supabase.createClient(v.url,v.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('projectUrl').value=v.url;$('publicKey').value=v.key;if(save){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}setBusy(false);await refreshIdentity()}
+async function own(table,cols,field,val,limit=3){const {data,error}=await db.from(table).select(cols).eq(field,val).limit(limit);if(error)throw error;return data||[]}
+async function readRoles(uid){const mem=async()=>{try{if((await own('circle_founders','user_id','user_id',uid,1)).length)return 'Membership Founder';if((await own('circle_v9_member_logins','user_id','user_id',uid,1)).length)return 'Membership Member';const staff=await own('circle_lounge_staff','role','user_id',uid,20);if(staff.some(x=>x.role==='manager'))return 'Membership Manager';if(staff.some(x=>x.role==='staff'))return 'Membership Staff';return ''}catch{return 'Membership role unavailable'}};
+const j=async()=>{try{const rows=await own('circle_j7_access','role,partner_id','user_id',uid,1),r=rows[0];if(!r)return {type:'customer',label:'Journeys Customer'};if(r.role==='founder')return {type:'founder',label:'Journeys Founder'};if(r.role==='partner'&&r.partner_id){const p=await own('circle_j6_partners','id,name,service_type,status','id',r.partner_id,1);if(p[0]&&p[0].status==='approved'&&['pickup','hotel','events'].includes(p[0].service_type))return {type:'partner',label:p[0].name,partnerId:p[0].id};}return {type:'unknown',label:'Journeys access unavailable'};}catch{return {type:'unknown',label:'Journeys role unavailable'}}};
+return Promise.all([mem(),j()])}
+function linkItem(label,url,sub){const a=make('a','linkitem');a.href=url;a.rel='noopener noreferrer';const labelEl=make('span');labelEl.append(make('strong',null,label));if(sub)labelEl.append(make('div','rowmeta',sub));a.append(labelEl,make('span',null,'↗'));return a}
+
+function membershipAccessInfo(role){
+  switch(role){
+    case 'Membership Founder': return {name:'Founder operations',detail:'You have a verified Membership Founder role. Open Membership V22 for authorized oversight. This role alone does not prove a personal member card or discounts.',caption:'Founder operations are available in the protected Membership app. Member cards and prepaid balances remain venue-specific.'};
+    case 'Membership Manager': return {name:'Venue management',detail:'Your Membership Manager role is verified. Staff and venue administration are separate from personal member privileges.',caption:'Venue management is available under your protected permissions. No personal membership card or discount is implied.'};
+    case 'Membership Staff': return {name:'Venue staff access',detail:'Your Membership Staff role is verified. You can use authorized staff tools, but this role alone does not give you a member card, prepaid balance or discounts.',caption:'Staff access is verified. Member cards, personal balances and discounts require their own authorized Membership entitlements.'};
+    case 'Membership Member': return {name:'Linked member account',detail:'Your account is linked to a Membership member record. Open the protected Membership app to confirm any active card, tier, venue benefits and balance.',caption:'Member account linked. Card status, tier, discount eligibility and balance must still be confirmed in the protected Membership app.'};
+    case 'Membership role unavailable': return {name:'Unable to verify',detail:'This dashboard could not verify your Membership role. Check your connection or open the protected Membership app; no benefits have been granted here.',caption:'Membership role could not be verified. This does not mean your account has no membership.'};
+    default: return {name:'Not linked',detail:'No Membership role was found for this account. You can explore the service, but protected member or staff actions need separate authorization.',caption:'No linked Membership role detected. You may explore Membership without receiving protected privileges.'};
+  }
+}
+function journeysAccessInfo(role){
+  if(!role)return {name:'Not signed in',detail:'Sign in to check your Journeys role.'};
+  if(role.type==='founder')return {name:'Founder oversight',detail:'Authorized Journeys booking and partner-offer oversight. Demo booking statuses are not real reservations.'};
+  if(role.type==='partner')return {name:'Approved service partner',detail:'You can view assignments restricted to your approved partner profile. Only the Partner Workspace accepts or declines offers.'};
+  if(role.type==='customer')return {name:'Customer bookings',detail:'Your Journeys requests are visible under your authenticated customer account. Accepted offers are demo statuses.'};
+  return {name:'Access unavailable',detail:'Your Journeys role could not be verified. No permission is assumed.'};
+}
+function renderDualAccess(){
+  const panel=$('circleAccessSummary');panel.classList.toggle('hide',!user);
+  if(!user)return;
+  const m=membershipAccessInfo(membership),j=journeysAccessInfo(journeys);
+  setText('dualMembershipRole',membership||m.name);
+  setText('dualMembershipDesc',m.detail);
+  setText('dualJourneysRole',journeys?.label||j.name);
+  setText('dualJourneysDesc',j.detail);
+}
+function renderIdentity(){const on=!!user;setText('accountStatus',on?'Signed in':'Not signed in');setText('accountEmail',on?user.email||'CIRCLE account':'Use an existing CIRCLE account');$('signinArea').classList.toggle('hide',on);$('signOutBtn').classList.toggle('hide',!on);const roles=$('accountRoles'),home=$('homeRoles');blank(roles);blank(home);if(on){for(const r of [membership,journeys?.label].filter(Boolean)){roleTag(roles,r);roleTag(home,r)}setText('homeWelcome','Welcome back'+(user.email?' · '+user.email:'')+'.');setText('homeHint','Your access is checked against the existing Supabase roles.');setText('membershipRole',membership||'No linked Membership role detected');setText('membershipCaption',membershipAccessInfo(membership).caption);setText('membershipRoleExplainer',membershipAccessInfo(membership).detail)}else{setText('homeWelcome',db?'Sign in to your CIRCLE account':'Connect your existing Supabase project');setText('homeHint','Your current bookings, balances and permissions are preserved.');setText('membershipRole','Sign in to check membership access');setText('membershipCaption','Balances and spending history remain inside the Membership application.');setText('membershipRoleExplainer','Sign in to check your role. This dashboard does not grant Membership cards, balances, discounts or staff permissions.')}renderDualAccess();const links=$('accountLinks');blank(links);if(!on){links.append(make('div','empty','Sign in to see your authorized workspaces.'));return}if(membership)links.append(linkItem('Membership V22 · '+membership,URLS.membership,'Existing protected Membership workspace'));if(journeys?.type==='founder')links.append(linkItem('Journeys Founder HQ',URLS.founder,'Bookings, partners and offers'));else if(journeys?.type==='partner')links.append(linkItem('Journeys Partner Workspace',URLS.partner,'Assigned offers and responses'));else if(journeys?.type==='customer')links.append(linkItem('Journeys Customer Workspace',URLS.customer,'Your bookings and service requests'));else links.append(make('div','empty','Your Journeys access could not be verified.'));if(!membership)links.append(linkItem('Explore CIRCLE Membership',URLS.membership,'Use an authorized account for protected records'));}
+function meter(root,n,label){const d=make('div','metric');d.append(make('div','num',n),make('div','lbl',label));root.append(d)}
+async function selectRows(table,cols,filters=[],limit=30){let q=db.from(table).select(cols);for(const [key,val] of filters)q=q.eq(key,val);if(limit)q=q.limit(limit);const {data,error}=await q;if(error)throw error;return data||[]}
+function trimId(v){return typeof v==='string'?v.slice(0,8).toUpperCase():'—'}
+function resetCustomerHub(){
+  $('customerHub').classList.add('hide');blank($('customerHubServices'));
+  setText('customerBookingRef','No booking selected');setText('customerAcceptedCount','—');
+  setText('customerHubStatus','Sign in to view your own requests.');
+  $('customerHubFill').style.width='0%';$('customerHubProgress').setAttribute('aria-valuenow','0');
+  setText('customerMembershipBadge','Checking access');setText('customerMembershipText','Membership access is checked through the existing CIRCLE roles.');
+}
+function renderCustomerHub(bookings,services){
+  if(!user||journeys?.type!=='customer'){resetCustomerHub();return;}
+  $('customerHub').classList.remove('hide');
+  setText('customerMembershipBadge',membership||'Not linked');
+  setText('customerMembershipText',membershipAccessInfo(membership).detail);
+  const root=$('customerHubServices');blank(root);
+  const recent=bookings.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
+  if(!recent){setText('customerBookingRef','No Journeys booking yet');setText('customerAcceptedCount','0');
+    setText('customerHubStatus','No demonstration requests found for this account.');
+    $('customerHubFill').style.width='0%';$('customerHubProgress').setAttribute('aria-valuenow','0');
+    root.append(make('div','hubhelper','Use the Journeys workspace if you want to make a new eligible demo request.'));return;}
+  setText('customerBookingRef','Booking '+trimId(recent.id)+' · '+(recent.status||'requested'));
+  const ownServices=services.filter(s=>s.booking_id===recent.id);
+  const eligible=ownServices.filter(s=>['pickup','hotel','events'].includes(s.service_type));
+  const accepted=eligible.filter(s=>s.status==='accepted').length;
+  const total=eligible.length;
+  setText('customerAcceptedCount',accepted+' / '+total);
+  setText('customerHubStatus','Eligible services with accepted demo offers · not confirmed reservations');
+  const pct=total?Math.round(accepted/total*100):0;
+  $('customerHubFill').style.width=pct+'%';$('customerHubProgress').setAttribute('aria-valuenow',String(pct));
+  const order={pickup:0,hotel:1,events:2,security:3};
+  for(const s of ownServices.slice().sort((a,b)=>(order[a.service_type]??9)-(order[b.service_type]??9))){
+    const row=make('div','hubservice');const block=make('div');
+    block.append(make('div','hubname',serviceLabels[s.service_type]||s.service_type));
+    block.append(make('div','hubhelper',s.service_type==='security'?'Restricted to manual review · no automatic security assignment':'Demo partner response'));
+    const badge=make('span','state'+(['offered','requested','review','quoted'].includes(s.status)?' warm':s.service_type==='security'?' restrict':''),s.status||'unknown');
+    row.append(block,badge);root.append(row);
+  }
+  if(!ownServices.length)root.append(make('div','hubhelper','This booking has no visible services.'));
+}
+async function loadDashboard(){if(!user||!db||!journeys)return;const seq=++revision;const uid=user.id,j=journeys;const live=()=>seq===revision&&user?.id===uid;const metrics=$('homeMetrics'),body=$('journeysBody');blank(metrics);blank(body);if(j.type==='customer'){$('customerHub').classList.remove('hide');setText('customerHubStatus','Updating your own Journeys records…');}setText('homeStatus','Loading your permitted Supabase records…');setText('journeysStatus','Loading demonstration records…');$('homeRefreshBtn').disabled=true;$('journeysRefreshBtn').disabled=true;try{
+if(j.type==='founder'){
+  const [bookings,offers,services]=await Promise.all([selectRows('circle_j6_bookings','id,status,created_at',[],50),selectRows('circle_j6_assignments','id,service_id,status,created_at',[],100),selectRows('circle_j6_services','id,booking_id,service_type,status',[],100)]);if(!live())return;
+  meter(metrics,bookings.length,'Journeys demo bookings');meter(metrics,offers.filter(x=>x.status==='accepted').length,'Accepted partner offers');meter(metrics,offers.filter(x=>x.status==='offered').length,'Offers awaiting reply');setText('journeysTitle','Founder · Journey services');
+  for(const s of services.slice(0,20))body.append(detailRow(serviceLabels[s.service_type]||s.service_type,'Booking '+trimId(s.booking_id)+' · Demo request',s.status));if(!services.length)body.append(make('div','empty','No demonstration services found.'));setText('homeStatus','Founder overview from Supabase · Up to 50 bookings / 100 offers.');setText('journeysStatus','View and manage offers in Journeys Founder HQ. This page is read-only.');
+}else if(j.type==='partner'){
+  if(!j.partnerId)throw Error('Missing verified partner ID');const offers=await selectRows('circle_j6_assignments','id,service_id,status,created_at',[['partner_id',j.partnerId]],100);if(!live())return;
+  let serviceRows=[];const ids=[...new Set(offers.map(x=>x.service_id))];if(ids.length){const {data,error}=await db.from('circle_j6_services').select('id,service_type,status').in('id',ids);if(error)throw error;serviceRows=data||[];}if(!live())return;const byId=new Map(serviceRows.map(x=>[x.id,x]));
+  meter(metrics,offers.length,'My assigned offers');meter(metrics,offers.filter(x=>x.status==='accepted').length,'Accepted offers');meter(metrics,offers.filter(x=>x.status==='offered').length,'Awaiting my reply');setText('journeysTitle','Partner · My service offers');
+  for(const o of offers.slice(0,30)){const s=byId.get(o.service_id);body.append(detailRow(s?serviceLabels[s.service_type]: 'Assigned service','Offer '+trimId(o.id)+' · '+(s?'Service '+s.status:'Details restricted'),o.status))}if(!offers.length)body.append(make('div','empty','No assigned offers found for this partner.'));setText('homeStatus','Partner offers are restricted to your approved partner ID.');setText('journeysStatus','Use the Partner Workspace to respond to eligible demo offers.');
+}else if(j.type==='customer'){
+  const bookings=await selectRows('circle_j6_bookings','id,status,created_at',[['customer_id',uid]],50);if(!live())return;let services=[];const ids=bookings.map(x=>x.id);if(ids.length){const {data,error}=await db.from('circle_j6_services').select('id,booking_id,service_type,status').in('booking_id',ids);if(error)throw error;services=data||[]}if(!live())return;
+  renderCustomerHub(bookings,services);
+  meter(metrics,bookings.length,'My demo bookings');meter(metrics,services.filter(x=>x.status==='accepted').length,'Accepted service offers');meter(metrics,services.filter(x=>x.status==='offered').length,'Offers awaiting response');setText('journeysTitle','Customer · My services');
+  for(const s of services.slice(0,40))body.append(detailRow(serviceLabels[s.service_type]||s.service_type,'Booking '+trimId(s.booking_id)+' · Demo request',s.status));if(!services.length)body.append(make('div','empty','No Journeys services found for this account.'));setText('homeStatus','Only your own Journeys bookings are requested from Supabase.');setText('journeysStatus','Partner acceptances are demonstration statuses, not confirmed reservations.');
+}else{
+  meter(metrics,'—','Role verification unavailable');body.append(make('div','empty','CIRCLE could not verify your Journeys role under the current policies. Open your existing workspace for more information.'));setText('homeStatus','Role not verified. Existing apps remain unchanged.');setText('journeysStatus','Data unavailable. Please check the account or Supabase permissions.');
+}
+const links=$('journeysLinks');blank(links);if(j.type==='founder')links.append(linkItem('Journeys Founder HQ',URLS.founder,'Booking and partner oversight'));else if(j.type==='partner')links.append(linkItem('Journeys Partner Workspace',URLS.partner,'Review and respond to your offers'));else links.append(linkItem('Journeys Customer Workspace',URLS.customer,'Manage eligible demo booking requests'));
+}catch(e){if(!live())return;if(j.type==='customer'){resetCustomerHub();}blank(metrics);blank(body);metrics.append(make('div','empty','Dashboard figures are unavailable.'));body.append(make('div','empty','Unable to load permitted records: '+(e.message||String(e))));setText('homeStatus','Supabase summary could not be loaded; no records were changed.');setText('journeysStatus','Please check your account permissions or connection.');}finally{if(live()){$('homeRefreshBtn').disabled=false;$('journeysRefreshBtn').disabled=false}}}
+
+// V17 Membership preview: only display source-authorized rows, never infer benefits from staff roles.
+let memberPreviewRevision=0;
+function memberPreviewSet(id,value){setText(id,value)}
+function hideMemberVisual(){
+  $('memberVisual').hidden=true;
+  $('memberVisualNote').hidden=true;
+  setText('memberVisualVenue','');setText('memberVisualTier','');setText('memberVisualStatus','');
+}
+function showMemberVisual(venue,tier,status){
+  if(!user || membership!=='Membership Member')return;
+  // Only show if the linked member record and its venue/tier queries succeeded.
+  $('memberVisual').hidden=false;
+  $('memberVisualNote').hidden=false;
+  setText('memberVisualVenue',venue);
+  setText('memberVisualTier',tier);
+  setText('memberVisualStatus','Membership record: '+status);
+}
+function resetMemberPreview(){
+  memberPreviewRevision++;
+  hideMemberVisual();
+  memberPreviewSet('memberPreviewRole','Sign in required');
+  memberPreviewSet('memberPreviewLink','Not checked');
+  memberPreviewSet('memberPreviewVenue','—');
+  memberPreviewSet('memberPreviewTier','—');
+  memberPreviewSet('memberPreviewStatus','Sign in to check your permitted Membership information.');
+  $('memberPreviewRefresh').disabled=false;
+}
+async function loadMemberPreview(){
+  hideMemberVisual();
+  const generation=++memberPreviewRevision, uid=user?.id, currentRole=membership;
+  const active=()=>generation===memberPreviewRevision && !!user && user.id===uid && membership===currentRole;
+  memberPreviewSet('memberPreviewRole',currentRole||'No linked role');
+  memberPreviewSet('memberPreviewLink','Checking…');
+  memberPreviewSet('memberPreviewVenue','—');
+  memberPreviewSet('memberPreviewTier','—');
+  memberPreviewSet('memberPreviewStatus','Checking your existing Membership permissions…');
+  $('memberPreviewRefresh').disabled=true;
+  try{
+    if(!active())return;
+    if(currentRole==='Membership Founder'){
+      memberPreviewSet('memberPreviewLink','Not verified as member');
+      memberPreviewSet('memberPreviewStatus','Founder operations are authorized. A Founder role alone does not grant a personal member card, balance or discount. Open Membership V22 to manage venues.');
+      return;
+    }
+    if(currentRole==='Membership Staff'||currentRole==='Membership Manager'){
+      memberPreviewSet('memberPreviewLink','Not verified as member');
+      memberPreviewSet('memberPreviewStatus','Venue '+(currentRole==='Membership Staff'?'staff':'manager')+' access is recognized. This role does not automatically include personal member privileges. Use Membership V22 for authorized operations.');
+      return;
+    }
+    if(currentRole!=='Membership Member'){
+      memberPreviewSet('memberPreviewLink','Not confirmed');
+      memberPreviewSet('memberPreviewStatus',currentRole==='Membership role unavailable'?'Membership role could not be verified with your current permissions. Open Membership V22 for details.':'No personal member link is confirmed for this account. You can explore Membership without receiving a card or discounts.');
+      return;
+    }
+
+    // The member login link is scoped to auth.uid() and further checked against the member + lounge.
+    const {data:link,error:linkError}=await db.from('circle_v9_member_logins')
+      .select('member_id,lounge_id').eq('user_id',uid).maybeSingle();
+    if(linkError)throw linkError;
+    if(!active())return;
+    if(!link?.member_id||!link?.lounge_id){
+      memberPreviewSet('memberPreviewLink','Record unavailable');
+      memberPreviewSet('memberPreviewStatus','Member role detected, but no individual member record is visible. Check the protected Membership V22 app.');
+      return;
+    }
+    memberPreviewSet('memberPreviewLink','Linked member record');
+    const {data:record,error:memberError}=await db.from('circle_members')
+      .select('id,lounge_id,tier_id,member_status')
+      .eq('id',link.member_id).eq('lounge_id',link.lounge_id).maybeSingle();
+    if(memberError)throw memberError;
+    if(!active())return;
+    if(!record){
+      memberPreviewSet('memberPreviewStatus','The linked member record is not visible under your current database permissions. Use Membership V22.');
+      return;
+    }
+
+    let venueName='Restricted in preview',tierName='Restricted in preview';
+    if(record.lounge_id===link.lounge_id){
+      const {data:venue}=await db.from('circle_lounges')
+        .select('id,name').eq('id',link.lounge_id).maybeSingle();
+      if(!active())return;
+      if(venue?.id===link.lounge_id && venue.name)venueName=venue.name;
+    }
+    if(record.tier_id){
+      const {data:tier}=await db.from('circle_membership_tiers')
+        .select('id,lounge_id,name').eq('id',record.tier_id).eq('lounge_id',link.lounge_id).maybeSingle();
+      if(!active())return;
+      if(tier?.name && tier.lounge_id===link.lounge_id)tierName=tier.name;
+    }
+    if(!active())return;
+    memberPreviewSet('memberPreviewVenue',venueName);
+    memberPreviewSet('memberPreviewTier',tierName+' · '+(record.member_status||'status unavailable'));
+    if(venueName!=='Restricted in preview' && tierName!=='Restricted in preview'){
+      showMemberVisual(venueName,tierName,record.member_status||'unknown');
+    }
+    memberPreviewSet('memberPreviewStatus','Your own linked member record was read from Supabase. Membership V22 must still verify card validity and any active discounts or balances.');
+  }catch(err){
+    if(active()){
+      memberPreviewSet('memberPreviewStatus','Membership preview unavailable under current permissions: '+(err.message||String(err))+'. Open Membership V22 for authoritative details.');
+      memberPreviewSet('memberPreviewLink',currentRole==='Membership Member'?'Linked member role':'Not confirmed');
+    }
+  }finally{
+    if(active())$('memberPreviewRefresh').disabled=false;
+  }
+}
+// V17.1: visibly re-verify roles after the user taps Refresh access.
+// V17 returned the same cached staff/manager result immediately, which looked like an inactive button.
+let memberRefreshBusy=false;
+$('memberPreviewRefresh').addEventListener('click',async()=>{
+  const button=$('memberPreviewRefresh');
+  if(memberRefreshBusy)return;
+  if(!user||!db){
+    localTab('account');
+    return;
+  }
+  memberRefreshBusy=true;
+  const beforeEmail=user.id;
+  button.disabled=true;
+  button.textContent='Checking…';
+  button.setAttribute('aria-busy','true');
+  setText('memberPreviewStatus','Refreshing your authorized Membership role from Supabase…');
+  try{
+    // Recheck the database instead of only repainting the cached staff label.
+    const [newMembership,newJourneys]=await readRoles(beforeEmail);
+    if(!user||user.id!==beforeEmail)return;
+    membership=newMembership;
+    journeys=newJourneys;
+    renderIdentity();
+    await loadMemberPreview();
+    if(user?.id===beforeEmail){
+      setText('memberPreviewStatus', $('memberPreviewStatus').textContent + '  •  Access checked successfully.');
+    }
+  }catch(err){
+    if(user?.id===beforeEmail){
+      setText('memberPreviewStatus','Could not refresh access: '+(err.message||String(err))+'. Existing access and balances have not been changed.');
+    }
+  }finally{
+    memberRefreshBusy=false;
+    button.removeAttribute('aria-busy');
+    button.textContent='Refresh access';
+    button.disabled=false;
+  }
+});
+
+async function refreshIdentity(){revision++;resetMemberPreview();user=null;membership='';journeys=null;resetCustomerHub();blank($('homeMetrics'));blank($('journeysBody'));setText('homeStatus','');setText('journeysStatus','No real bookings or dispatches take place.');renderIdentity();if(!db){setText('accountStatus','Connect project');msg('Use the public project settings to connect.');return}try{const {data,error}=await db.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')throw error;if(!data?.user){msg('Connected. Sign in using your existing CIRCLE account.');return}const candidate=data.user;user=candidate;setText('accountStatus','Checking your roles…');const result=await readRoles(user.id);if(!user||user.id!==candidate.id)return;[membership,journeys]=result;renderIdentity();msg('Account verified. Your available workspaces are shown below.');await Promise.all([loadMemberPreview(),loadDashboard()]);}catch(e){renderIdentity();msg('Session or account check failed: '+(e.message||String(e)),true)}}
+$('homeRefreshBtn').addEventListener('click',()=>{if(user)loadDashboard();else localTab('account')});$('journeysRefreshBtn').addEventListener('click',()=>{if(user)loadDashboard();else localTab('account')});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db||busy)return;setBusy(true);try{const {data,error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});$('loginPassword').value='';if(error)throw error;if(!data?.user)throw Error('Sign-in returned no user.');await refreshIdentity();localTab('home')}catch(err){msg('Sign-in failed: '+(err.message||String(err)),true)}finally{$('loginPassword').value='';setBusy(false)}});
+$('signOutBtn').addEventListener('click',async()=>{if(!db||busy)return;setBusy(true);try{const {error}=await db.auth.signOut();if(error)throw error;await refreshIdentity();msg('Signed out of the Journeys website session. Membership login on its separate domain is independent.');localTab('account')}catch(err){msg('Sign-out failed: '+(err.message||String(err)),true)}finally{setBusy(false)}});
+$('connectForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;setBusy(true);try{await connect($('projectUrl').value,$('publicKey').value,true);$('settings').open=false;msg('Public connection verified.')}catch(err){msg('Connection failed: '+(err.message||String(err)),true)}finally{setBusy(false)}});
+(async()=>{try{let val=null;try{val=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}if(val?.url&&val?.key){await connect(val.url,val.key,false);$('settings').open=false}else{setText('accountStatus','Connection required');setText('homeWelcome','Connect your existing Supabase project');msg('No saved Journeys public connection found in this Safari profile.');$('settings').open=true}}catch(err){setText('accountStatus','Connection required');msg('Unable to load saved public connection: '+(err.message||String(err)),true);$('settings').open=true}finally{setBusy(false)}})();
+})();
+</script>
+</body>
+</html>
